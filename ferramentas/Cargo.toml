@@ -1,0 +1,16 @@
+[package]
+name = "ferramentas"
+description = "Tarefas do repositório do FCE: documentos gerados, ícone dos executáveis, manual em PDF e pacote portátil. Não vai no pacote."
+license.workspace = true
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fce-app = { path = "../fce-app" }
+serde_json = { version = "1", features = ["preserve_order"] }
+tiny-skia = "0.12"

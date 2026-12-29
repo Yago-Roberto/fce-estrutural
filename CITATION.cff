@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Se usar este programa, cite-o assim."
+title: "FCE: Ferramenta de Conferência Estrutural"
+version: 1.0.0
+date-released: 2026-12-29
+type: software
+authors:
+  - given-names: "Yago Roberto"
+    family-names: "Reis Costa"
+  - name: "Claude (Anthropic)"
+license: MIT
+repository-code: "https://github.com/yago-roberto/fce-estrutural"

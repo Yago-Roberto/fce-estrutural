@@ -1,0 +1,4 @@
+# Windows (MSVC): runtime do C ligado ao executável. Sem isso, o programa pede o "Visual C++ Redistributable",
+# que costuma faltar nos computadores antigos. A opção `static-msvcrt` do FLTK (fce-app/Cargo.toml) casa com esta.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

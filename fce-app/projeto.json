@@ -1,0 +1,975 @@
+{
+ "novos": {
+  "lajes": {
+   "estado": {
+    "lx": "4",
+    "ly": "5",
+    "h": "12",
+    "c": "2,5",
+    "apoio": "20",
+    "g": "1,5",
+    "q": "2",
+    "pp": true,
+    "comb": "agrupada",
+    "gpp": "1,4",
+    "gg": "1,4",
+    "gq": "1,4",
+    "fck": "25",
+    "fyk": "500",
+    "gc": "1,4",
+    "gs": "1,15",
+    "uso": "piso",
+    "caa": "2",
+    "alphaE": "1",
+    "t0": "1",
+    "acao": "residencial",
+    "psi1": "0,4",
+    "psi2": "0,3",
+    "metodo": "marcus",
+    "esq": "A",
+    "dir": "E",
+    "inf": "A",
+    "sup": "E",
+    "modo": "razao",
+    "r": "2",
+    "K": "",
+    "p45": false,
+    "X": {
+     "esq": "",
+     "dir": "",
+     "inf": "",
+     "sup": ""
+    },
+    "NA": {
+     "esq": "",
+     "dir": "",
+     "inf": "",
+     "sup": ""
+    },
+    "trrf": "0",
+    "ab": [],
+    "cg": []
+   },
+   "escolhas": {}
+  },
+  "vigas": {
+   "projeto": {
+    "nome": "",
+    "fora": [],
+    "fck": 30,
+    "fyk": 500,
+    "gc": 1.4,
+    "gs": 1.15,
+    "caa": "II",
+    "cob": 3,
+    "modelo": 1,
+    "theta": 45,
+    "t0": 1,
+    "alfaE": 1,
+    "dmax": 19,
+    "kr": 25000,
+    "pp": true,
+    "min1466": true,
+    "comb": {
+     "gpp": 1.4,
+     "gg": 1.4,
+     "gq": 1.4,
+     "gfav": 1,
+     "psi1": 0.4,
+     "psi2": 0.3
+    },
+    "vaos": [
+     {
+      "L": 5,
+      "secao": "R",
+      "bw": 20,
+      "h": 50,
+      "bf": 80,
+      "hf": 12,
+      "g": 12,
+      "q": 8,
+      "topo": 0,
+      "Tg": 0,
+      "Tq": 0,
+      "Ng": 0,
+      "Nq": 0,
+      "ps": [],
+      "ms": [],
+      "furos": [],
+      "alav": null,
+      "arm": {
+       "inf": "",
+       "est": ""
+      }
+     }
+    ],
+    "apoios": [
+     {
+      "tipo": "simples",
+      "larg": 20,
+      "arm": ""
+     },
+     {
+      "tipo": "simples",
+      "larg": 20,
+      "arm": ""
+     }
+    ]
+   }
+  },
+  "pilares": {
+   "estado": {
+    "nome": "P1",
+    "fck": "30",
+    "fyk": "500",
+    "gc": "1,4",
+    "gs": "1,15",
+    "comb": "agrupada",
+    "gpp": "1,4",
+    "gg": "1,4",
+    "gq": "1,4",
+    "gfav": "1",
+    "caa": "2",
+    "cob": "3",
+    "dl": "",
+    "dagg": "19",
+    "phiFl": "1,5",
+    "pp": true,
+    "metodo": "curvatura",
+    "arranque": true,
+    "grampos": true,
+    "consolo": false,
+    "co_Vk": "180",
+    "co_Hk": "36",
+    "co_a": "25",
+    "co_h": "45",
+    "co_b": "20",
+    "cortante": false,
+    "ct_Vx": "35",
+    "ct_Vy": "20",
+    "trrf": "0",
+    "faces": "1",
+    "mfi": "0,70",
+    "ativo": 0,
+    "lances": [
+     {
+      "nome": "Térreo",
+      "secao": "R",
+      "hx": "20",
+      "hy": "40",
+      "D": "40",
+      "t": "20",
+      "L": "300",
+      "kx": "1",
+      "ky": "1",
+      "vincx": "biapoiado",
+      "vincy": "biapoiado",
+      "Nk_g": "420",
+      "Nk_q": "180",
+      "Mx_t": "12",
+      "Mx_b": "-6",
+      "My_t": "4",
+      "My_b": "-2",
+      "Mxq_t": "0",
+      "Mxq_b": "0",
+      "Myq_t": "0",
+      "Myq_b": "0",
+      "phi_adot": "0"
+     }
+    ]
+   }
+  },
+  "sapatas": {
+   "estado": {
+    "ap": "20",
+    "bp": "40",
+    "Ngk": "450",
+    "Nqk": "200",
+    "MAg": "0",
+    "MAq": "0",
+    "MBg": "0",
+    "MBq": "0",
+    "Hk": "0",
+    "mu": "",
+    "sigAdm": "250",
+    "fatPP": "1,05",
+    "majoracao": "0",
+    "confMaj": false,
+    "A": "",
+    "B": "",
+    "h": "",
+    "h0": "",
+    "dl": "5",
+    "phiArr": "",
+    "caa": "2",
+    "fck": "30",
+    "fyk": "500",
+    "gc": "1,4",
+    "gs": "1,15",
+    "comb": "agrupada",
+    "gg": "1,4",
+    "gq": "1,4"
+   }
+  },
+  "blocos": {
+   "estado": {
+    "modo": "2",
+    "forma3": "tri",
+    "forma6": "ret",
+    "e": "100",
+    "giro": "0",
+    "coords": "-60 0\n60 0",
+    "phi": "40",
+    "Padm": "",
+    "ap": "40",
+    "bp": "30",
+    "h": "70",
+    "dl": "8",
+    "c": "4",
+    "ev": "15",
+    "Lx": "",
+    "Ly": "",
+    "Ngk": "350",
+    "Nqk": "150",
+    "Mxg": "0",
+    "Mxq": "0",
+    "Myg": "0",
+    "Myq": "0",
+    "Hx": "0",
+    "Hy": "0",
+    "eexec": "5",
+    "travado": true,
+    "pp": true,
+    "caa": "2",
+    "fck": "30",
+    "fyk": "500",
+    "gc": "1,4",
+    "gs": "1,15",
+    "comb": "agrupada",
+    "gg": "1,4",
+    "gq": "1,4",
+    "gfav": "1",
+    "maj": "1",
+    "phiTir": "auto"
+   }
+  },
+  "estacas": {
+   "estado": {
+    "tipo": "3",
+    "forma": "circ",
+    "d": "40",
+    "lado": "40",
+    "b": "40",
+    "h": "120",
+    "desp": "0",
+    "pct": "100",
+    "pp": true,
+    "metodo": "todos",
+    "tabAV": "padrao",
+    "limTX": true,
+    "criterio": "fs",
+    "fsL": "2",
+    "fsP": "2",
+    "compl": false,
+    "f1": "",
+    "f2": "",
+    "limN": true,
+    "limNAV": true,
+    "rpRl": true,
+    "Pa": "",
+    "caa": "12",
+    "area": "",
+    "zMem": "",
+    "ativo": "0",
+    "furos": [
+     {
+      "nome": "SP-1",
+      "rows": [
+       {
+        "z": "1",
+        "N": "3",
+        "solo": "12"
+       },
+       {
+        "z": "2",
+        "N": "4",
+        "solo": "12"
+       },
+       {
+        "z": "3",
+        "N": "6",
+        "solo": "12"
+       },
+       {
+        "z": "4",
+        "N": "8",
+        "solo": "9"
+       },
+       {
+        "z": "5",
+        "N": "10",
+        "solo": "9"
+       },
+       {
+        "z": "6",
+        "N": "13",
+        "solo": "9"
+       },
+       {
+        "z": "7",
+        "N": "16",
+        "solo": "7"
+       },
+       {
+        "z": "8",
+        "N": "19",
+        "solo": "7"
+       },
+       {
+        "z": "9",
+        "N": "23",
+        "solo": "7"
+       },
+       {
+        "z": "10",
+        "N": "27",
+        "solo": "2"
+       },
+       {
+        "z": "11",
+        "N": "31",
+        "solo": "2"
+       },
+       {
+        "z": "12",
+        "N": "38",
+        "solo": "2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "empuxo": {
+   "estado": {
+    "teoria": "rankine",
+    "estado": "ativo",
+    "alpha": "90",
+    "delta": "",
+    "H": "4,0",
+    "q": "20",
+    "gamma": "18",
+    "gammaSat": "20",
+    "phi": "30",
+    "c": "0",
+    "beta": "0",
+    "zNA": "",
+    "muroOn": false,
+    "tipoMuro": "gravidade",
+    "face": "solo",
+    "B": "2,20",
+    "bTopo": "0,45",
+    "ponta": "0",
+    "hBase": "0,40",
+    "gConc": "25",
+    "deltaB": "",
+    "sigAdm": "150",
+    "subpressao": true,
+    "hAguaPe": "0",
+    "estrOn": false,
+    "fck": "30",
+    "fyk": "500",
+    "gc": "1,4",
+    "gs": "1,15",
+    "comb": "agrupada",
+    "gg": "1,4",
+    "gq": "1,4",
+    "caa": "2",
+    "cob": "4,0",
+    "dia": "12,5",
+    "esp": "15",
+    "trecho": "3,00"
+   }
+  }
+ },
+ "exemplo": {
+  "app": "FCE",
+  "modulo": "projeto",
+  "schema": "3.0",
+  "nome": "Exemplo",
+  "materiais": {
+   "fck": "30",
+   "fyk": "500",
+   "caa": "2",
+   "comb": "agrupada"
+  },
+  "elementos": [
+   {
+    "id": "e1",
+    "modulo": "lajes",
+    "nome": "L1",
+    "dados": {
+     "estado": {
+      "lx": "4",
+      "ly": "5",
+      "h": "12",
+      "c": "2,5",
+      "apoio": "20",
+      "g": "1,5",
+      "q": "2",
+      "pp": true,
+      "comb": "agrupada",
+      "gpp": "1,4",
+      "gg": "1,4",
+      "gq": "1,4",
+      "fck": "25",
+      "fyk": "500",
+      "gc": "1,4",
+      "gs": "1,15",
+      "uso": "piso",
+      "caa": "2",
+      "alphaE": "1",
+      "t0": "1",
+      "acao": "residencial",
+      "psi1": "0,4",
+      "psi2": "0,3",
+      "metodo": "marcus",
+      "esq": "A",
+      "dir": "E",
+      "inf": "A",
+      "sup": "E",
+      "modo": "razao",
+      "r": "2",
+      "K": "",
+      "p45": false,
+      "X": {
+       "esq": "",
+       "dir": "",
+       "inf": "",
+       "sup": ""
+      },
+      "NA": {
+       "esq": "",
+       "dir": "",
+       "inf": "",
+       "sup": ""
+      },
+      "trrf": "0",
+      "ab": [],
+      "cg": []
+     },
+     "escolhas": {}
+    }
+   },
+   {
+    "id": "e2",
+    "modulo": "vigas",
+    "nome": "V1",
+    "dados": {
+     "projeto": {
+      "nome": "",
+      "fora": [],
+      "fck": 30,
+      "fyk": 500,
+      "gc": 1.4,
+      "gs": 1.15,
+      "caa": "II",
+      "cob": 3,
+      "modelo": 1,
+      "theta": 45,
+      "t0": 1,
+      "alfaE": 1,
+      "dmax": 19,
+      "kr": 25000,
+      "pp": true,
+      "min1466": true,
+      "comb": {
+       "gpp": 1.4,
+       "gg": 1.4,
+       "gq": 1.4,
+       "gfav": 1,
+       "psi1": 0.4,
+       "psi2": 0.3
+      },
+      "vaos": [
+       {
+        "L": 5,
+        "secao": "R",
+        "bw": 20,
+        "h": 50,
+        "bf": 80,
+        "hf": 12,
+        "g": 12.847,
+        "q": 3.043,
+        "topo": 0,
+        "Tg": 0,
+        "Tq": 0,
+        "Ng": 0,
+        "Nq": 0,
+        "ps": [],
+        "ms": [],
+        "furos": [],
+        "alav": null,
+        "arm": {
+         "inf": "",
+         "est": ""
+        }
+       },
+       {
+        "L": 4,
+        "secao": "R",
+        "bw": 20,
+        "h": 50,
+        "bf": 80,
+        "hf": 12,
+        "g": 6,
+        "q": 0,
+        "topo": 0,
+        "Tg": 0,
+        "Tq": 0,
+        "Ng": 0,
+        "Nq": 0,
+        "ps": [],
+        "ms": [],
+        "furos": [],
+        "alav": null,
+        "arm": {
+         "inf": "",
+         "est": ""
+        }
+       }
+      ],
+      "apoios": [
+       {
+        "tipo": "simples",
+        "larg": 20,
+        "arm": ""
+       },
+       {
+        "tipo": "simples",
+        "larg": 20,
+        "arm": ""
+       },
+       {
+        "tipo": "simples",
+        "larg": 20,
+        "arm": ""
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "e3",
+    "modulo": "pilares",
+    "nome": "P1",
+    "dados": {
+     "estado": {
+      "nome": "P1",
+      "fck": "30",
+      "fyk": "500",
+      "gc": "1,4",
+      "gs": "1,15",
+      "comb": "agrupada",
+      "gpp": "1,4",
+      "gg": "1,4",
+      "gq": "1,4",
+      "gfav": "1",
+      "caa": "2",
+      "cob": "3",
+      "dl": "",
+      "dagg": "19",
+      "phiFl": "1,5",
+      "pp": true,
+      "metodo": "curvatura",
+      "arranque": true,
+      "grampos": true,
+      "consolo": false,
+      "co_Vk": "180",
+      "co_Hk": "36",
+      "co_a": "25",
+      "co_h": "45",
+      "co_b": "20",
+      "cortante": false,
+      "ct_Vx": "35",
+      "ct_Vy": "20",
+      "trrf": "0",
+      "faces": "1",
+      "mfi": "0,70",
+      "ativo": 0,
+      "lances": [
+       {
+        "nome": "Térreo",
+        "secao": "R",
+        "hx": "20",
+        "hy": "40",
+        "D": "40",
+        "t": "20",
+        "L": "300",
+        "kx": "1",
+        "ky": "1",
+        "vincx": "biapoiado",
+        "vincy": "biapoiado",
+        "Nk_g": "320,757",
+        "Nk_q": "89,985",
+        "Mx_t": "12",
+        "Mx_b": "-6",
+        "My_t": "4",
+        "My_b": "-2",
+        "Mxq_t": "0",
+        "Mxq_b": "0",
+        "Myq_t": "0",
+        "Myq_b": "0",
+        "phi_adot": "0"
+       },
+       {
+        "nome": "1º pav.",
+        "secao": "R",
+        "hx": "20",
+        "hy": "40",
+        "D": "40",
+        "t": "20",
+        "L": "300",
+        "kx": "1",
+        "ky": "1",
+        "vincx": "biapoiado",
+        "vincy": "biapoiado",
+        "Nk_g": "130,757",
+        "Nk_q": "29,985",
+        "Mx_t": "12",
+        "Mx_b": "-6",
+        "My_t": "4",
+        "My_b": "-2",
+        "Mxq_t": "0",
+        "Mxq_b": "0",
+        "Myq_t": "0",
+        "Myq_b": "0",
+        "phi_adot": "0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "e4",
+    "modulo": "sapatas",
+    "nome": "S1",
+    "dados": {
+     "estado": {
+      "ap": "20",
+      "bp": "40",
+      "Ngk": "326,757",
+      "Nqk": "89,985",
+      "MAg": "-2",
+      "MAq": "0",
+      "MBg": "-6",
+      "MBq": "0",
+      "Hk": "0",
+      "mu": "",
+      "sigAdm": "250",
+      "fatPP": "1,05",
+      "majoracao": "0",
+      "confMaj": false,
+      "A": "",
+      "B": "",
+      "h": "",
+      "h0": "",
+      "dl": "5",
+      "phiArr": "10",
+      "caa": "2",
+      "fck": "30",
+      "fyk": "500",
+      "gc": "1,4",
+      "gs": "1,15",
+      "comb": "agrupada",
+      "gg": "1,4",
+      "gq": "1,4"
+     }
+    }
+   },
+   {
+    "id": "e5",
+    "modulo": "blocos",
+    "nome": "B1",
+    "dados": {
+     "estado": {
+      "modo": "4",
+      "forma3": "tri",
+      "forma6": "ret",
+      "e": "100",
+      "giro": "0",
+      "coords": "-60 0\n60 0",
+      "phi": "40",
+      "Padm": "158",
+      "ap": "20",
+      "bp": "40",
+      "h": "80",
+      "dl": "8",
+      "c": "4",
+      "ev": "15",
+      "Lx": "",
+      "Ly": "",
+      "Ngk": "326,757",
+      "Nqk": "89,985",
+      "Mxg": "-6",
+      "Mxq": "0",
+      "Myg": "-2",
+      "Myq": "0",
+      "Hx": "0",
+      "Hy": "0",
+      "eexec": "5",
+      "travado": true,
+      "pp": true,
+      "caa": "2",
+      "fck": "30",
+      "fyk": "500",
+      "gc": "1,4",
+      "gs": "1,15",
+      "comb": "agrupada",
+      "gg": "1,4",
+      "gq": "1,4",
+      "gfav": "1",
+      "maj": "1",
+      "phiTir": "auto"
+     }
+    }
+   },
+   {
+    "id": "e6",
+    "modulo": "estacas",
+    "nome": "E1",
+    "dados": {
+     "estado": {
+      "tipo": "3",
+      "forma": "circ",
+      "d": "40",
+      "lado": "40",
+      "b": "40",
+      "h": "120",
+      "desp": "0",
+      "pct": "100",
+      "pp": true,
+      "metodo": "todos",
+      "tabAV": "padrao",
+      "limTX": true,
+      "criterio": "fs",
+      "fsL": "2",
+      "fsP": "2",
+      "compl": false,
+      "f1": "",
+      "f2": "",
+      "limN": true,
+      "limNAV": true,
+      "rpRl": true,
+      "Pa": "144",
+      "caa": "12",
+      "area": "",
+      "zMem": "",
+      "ativo": "0",
+      "furos": [
+       {
+        "nome": "SP-1",
+        "rows": [
+         {
+          "z": "1",
+          "N": "3",
+          "solo": "12"
+         },
+         {
+          "z": "2",
+          "N": "4",
+          "solo": "12"
+         },
+         {
+          "z": "3",
+          "N": "6",
+          "solo": "12"
+         },
+         {
+          "z": "4",
+          "N": "8",
+          "solo": "9"
+         },
+         {
+          "z": "5",
+          "N": "10",
+          "solo": "9"
+         },
+         {
+          "z": "6",
+          "N": "13",
+          "solo": "9"
+         },
+         {
+          "z": "7",
+          "N": "16",
+          "solo": "7"
+         },
+         {
+          "z": "8",
+          "N": "19",
+          "solo": "7"
+         },
+         {
+          "z": "9",
+          "N": "23",
+          "solo": "7"
+         },
+         {
+          "z": "10",
+          "N": "27",
+          "solo": "2"
+         },
+         {
+          "z": "11",
+          "N": "31",
+          "solo": "2"
+         },
+         {
+          "z": "12",
+          "N": "38",
+          "solo": "2"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "e7",
+    "modulo": "empuxo",
+    "nome": "M1",
+    "dados": {
+     "estado": {
+      "teoria": "rankine",
+      "estado": "ativo",
+      "alpha": "90",
+      "delta": "",
+      "H": "4,5",
+      "q": "20",
+      "gamma": "18",
+      "gammaSat": "20",
+      "phi": "30",
+      "c": "0",
+      "beta": "0",
+      "zNA": "",
+      "muroOn": true,
+      "tipoMuro": "L",
+      "face": "solo",
+      "B": "3,5",
+      "bTopo": "0,40",
+      "ponta": "0,60",
+      "hBase": "0,45",
+      "gConc": "25",
+      "deltaB": "30",
+      "sigAdm": "150",
+      "subpressao": true,
+      "hAguaPe": "0",
+      "estrOn": true,
+      "fck": "30",
+      "fyk": "500",
+      "gc": "1,4",
+      "gs": "1,15",
+      "comb": "agrupada",
+      "gg": "1,4",
+      "gq": "1,4",
+      "caa": "2",
+      "cob": "4,0",
+      "dia": "16",
+      "esp": "15",
+      "trecho": "3,00"
+     }
+    }
+   }
+  ],
+  "ligacoes": [
+   {
+    "tipo": "laje-viga",
+    "de": "e1",
+    "para": "e2",
+    "borda": "dir",
+    "vao": 0,
+    "valor": {
+     "g": 6.847,
+     "q": 3.043
+    }
+   },
+   {
+    "tipo": "viga-pilar",
+    "de": "e2",
+    "para": "e3",
+    "no": 1,
+    "lance": 1,
+    "abaixo": true,
+    "valor": {
+     "g": 70.757,
+     "q": 9.985
+    }
+   },
+   {
+    "tipo": "pilar-fundacao",
+    "de": "e3",
+    "para": "e4",
+    "valor": {
+     "ap": "20",
+     "bp": "40",
+     "Ngk": "326,757",
+     "Nqk": "89,985",
+     "MAg": "-2",
+     "MAq": "0",
+     "MBg": "-6",
+     "MBq": "0",
+     "Hk": "0",
+     "phiArr": "10",
+     "comb": "agrupada",
+     "gg": "1,4",
+     "gq": "1,4"
+    }
+   },
+   {
+    "tipo": "pilar-fundacao",
+    "de": "e3",
+    "para": "e5",
+    "valor": {
+     "ap": "20",
+     "bp": "40",
+     "Ngk": "326,757",
+     "Nqk": "89,985",
+     "Mxg": "-6",
+     "Mxq": "0",
+     "Myg": "-2",
+     "Myq": "0",
+     "Hx": "0",
+     "Hy": "0",
+     "gfav": "1",
+     "comb": "agrupada",
+     "gg": "1,4",
+     "gq": "1,4"
+    }
+   },
+   {
+    "tipo": "bloco-estaca",
+    "de": "e5",
+    "para": "e6",
+    "valor": {
+     "Pa": "144"
+    }
+   },
+   {
+    "tipo": "estaca-bloco",
+    "de": "e6",
+    "para": "e5",
+    "valor": {
+     "Padm": "158",
+     "phi": "40"
+    }
+   }
+  ],
+  "outro": {
+   "unidade": "tf",
+   "tolerancia": "5",
+   "valores": {}
+  }
+ }
+}

@@ -1,0 +1,28 @@
+name: Aparência da janela
+
+# Fotografa a janela no Windows quando o desenho dela muda. Só para olhar: os testes ficam em ci.yml.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fce-app/src/bin/**", "fce-app/src/tema.rs", "scripts/fotografar-janela.ps1", ".github/workflows/aparencia.yml"]
+
+jobs:
+  fotos:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "off"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compilar a janela
+        run: cargo build --release --locked -p fce-app --features gui --bin fce
+      - name: Fotografar
+        shell: pwsh
+        run: ./scripts/fotografar-janela.ps1 "$PWD/target/release/fce.exe" fotos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fotos-da-janela
+          path: fotos

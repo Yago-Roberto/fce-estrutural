@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]   # versão marcada: além dos testes, prepara o rascunho da release com os pacotes
+  pull_request:
+
+jobs:
+  testes:
+    # Núcleo contra os vetores de referência, desenhos, DXF, projeto, betas, e documentos e ícone em dia.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --locked
+
+  janela-linux:
+    # Autoteste da janela nativa no Linux, com X virtual: percorre todos os módulos para a interface não regredir.
+    runs-on: ubuntu-latest
+    needs: testes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Dependências do FLTK e do X virtual
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake g++ libx11-dev libxext-dev libxft-dev libxinerama-dev \
+            libxcursor-dev libxrender-dev libxfixes-dev libfontconfig1-dev libgl1-mesa-dev libglu1-mesa-dev \
+            xvfb fonts-dejavu-core fonts-liberation
+      - name: Compilar fce
+        run: cargo build --release --locked -p fce-app --features gui
+      - name: Autoteste da janela (todos os módulos, kN e kgf, abas Memória e Base)
+        env:
+          FCE_AUTOTESTE: "1"
+        timeout-minutes: 5
+        run: xvfb-run -a -s "-screen 0 1400x900x24" target/release/fce
+
+  janela-windows:
+    # Janela nativa (FLTK, sem navegador e sem OpenGL) para Windows 10, em 64 e 32 bits. O pacote portátil sai como artefato.
+    # Compilado com o runtime do C estático (ver .cargo/config.toml): roda sem instalar o "Visual C++ Redistributable".
+    runs-on: windows-latest
+    needs: testes
+    strategy:
+      fail-fast: false
+      matrix:
+        alvo: [x86_64-pc-windows-msvc, i686-pc-windows-msvc]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.alvo }}
+      - name: Compilar fce-cli.exe e fce.exe
+        run: cargo build --release --locked --target ${{ matrix.alvo }} -p fce-app --features gui
+      - name: Os executáveis têm ícone
+        shell: pwsh
+        run: |
+          Add-Type -Namespace W -Name S -MemberDefinition '[DllImport("shell32.dll", CharSet = CharSet.Unicode)] public static extern uint ExtractIconEx(string arquivo, int indice, System.IntPtr[] grandes, System.IntPtr[] pequenos, uint n);'
+          foreach ($e in "fce-cli", "fce") {
+            $n = [W.S]::ExtractIconEx((Resolve-Path "target/${{ matrix.alvo }}/release/$e.exe"), -1, $null, $null, 0)
+            "$e.exe: $n ícone(s)"
+            if ($n -lt 1) { exit 1 }
+          }
+      - name: Linha de comando funciona
+        run: |
+          target/${{ matrix.alvo }}/release/fce-cli.exe --versao
+          target/${{ matrix.alvo }}/release/fce-cli.exe exemplo VigaSapatas.dimensionar | target/${{ matrix.alvo }}/release/fce-cli.exe calcular VigaSapatas.dimensionar
+      - name: Autoteste da janela (abre cada função e calcula o exemplo)
+        env:
+          FCE_AUTOTESTE: "1"
+        timeout-minutes: 5
+        shell: pwsh
+        # fce.exe é um programa de janela (subsistema "windows"): chamado direto, o PowerShell não espera ele terminar
+        # e o passo passaria sem conferir nada. Start-Process -Wait espera e devolve o código de saída do autoteste.
+        run: |
+          $p = Start-Process -FilePath "target/${{ matrix.alvo }}/release/fce.exe" -Wait -PassThru -NoNewWindow `
+            -RedirectStandardOutput autoteste.txt -RedirectStandardError autoteste-erros.txt
+          Get-Content autoteste.txt, autoteste-erros.txt
+          if (-not (Select-String -Path autoteste.txt -Pattern "AUTOTESTE: tudo certo" -Quiet)) { Write-Error "o autoteste não chegou ao fim"; exit 1 }
+          exit $p.ExitCode
+      - name: Montar o pacote portátil (executáveis, manual, LEIA-ME e licenças)
+        run: cargo run --locked -p ferramentas -- pacote target/${{ matrix.alvo }}/release pacote ${{ matrix.alvo }}
+      - name: O pacote funciona fora da pasta de compilação (abre a janela, calcula cada módulo e mede)
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $d = (Get-ChildItem pacote -Directory)[0].FullName
+          Copy-Item $d "$env:RUNNER_TEMP/pacote com espaço" -Recurse
+          Set-Location "$env:RUNNER_TEMP/pacote com espaço"
+          ./fce-cli.exe medir medicao.txt
+          exit $LASTEXITCODE
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v4
+        with:
+          name: FCE-${{ matrix.alvo }}
+          path: pacote
+
+  rascunho-da-release:
+    # Só com uma etiqueta v*: cria a release como rascunho. Publicar é decisão de quem mantém o projeto.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: [testes, janela-linux, janela-windows]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: A etiqueta é a versão do programa?
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+      - uses: actions/download-artifact@v4
+        with:
+          path: pacotes
+      - name: Compactar e criar o rascunho
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir saida
+          for d in pacotes/*/*/; do (cd "$(dirname "$d")" && zip -qr "$GITHUB_WORKSPACE/saida/$(basename "$d").zip" "$(basename "$d")"); done
+          cp "$(ls -d pacotes/*/*-64bits | head -1)/manual.pdf" saida/FCE-manual.pdf
+          (cd saida && sha256sum * > SHA256SUMS.txt)
+          cargo run --locked -p ferramentas -- mudancas "${GITHUB_REF_NAME#v}" > notas.md
+          gh release create "$GITHUB_REF_NAME" saida/* --draft --title "FCE ${GITHUB_REF_NAME#v}" --notes-file notas.md

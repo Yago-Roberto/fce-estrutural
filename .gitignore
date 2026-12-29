@@ -1,0 +1,10 @@
+*.log
+.DS_Store
+
+# Nunca versionar: textos das normas ABNT (direitos autorais) e planilhas ou documentos de clientes.
+normas/
+*.pdf
+planilhas/
+clientes/
+
+target/

@@ -1,0 +1,36 @@
+[package]
+name = "fce-app"
+description = "Ferramenta de Conferência Estrutural para Windows: programa de linha de comando (fce-cli) e janela nativa leve (fce), sobre o núcleo fce-core."
+license.workspace = true
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# A janela usa FLTK (desenha por GDI no Windows, sem OpenGL, sem navegador). Fica atrás de uma opção para que
+# `cargo build` e `cargo test` comuns não precisem de cmake nem de compilador C++.
+gui = ["dep:fltk"]
+
+[dependencies]
+fce-core = { path = "../fce-core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+resvg = { version = "0.51", default-features = false, features = ["text", "system-fonts"] }
+usvg = { version = "0.51", default-features = false, features = ["text", "system-fonts"] }
+tiny-skia = "0.12"
+fontdb = "0.24"
+ttf-parser = "0.25"
+miniz_oxide = "0.9"
+fltk = { version = "1.5", optional = true, features = ["no-pango", "no-images", "static-msvcrt"] }
+
+[[bin]]
+name = "fce-cli"
+path = "src/bin/fce-cli.rs"
+
+[[bin]]
+name = "fce"
+path = "src/bin/fce.rs"
+required-features = ["gui"]

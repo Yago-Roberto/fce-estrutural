@@ -1,0 +1,30 @@
+FCE {{VERSAO}}: Ferramenta de Conferência Estrutural, para concreto armado e fundações
+
+COMO USAR
+Extraia a pasta inteira do arquivo .zip. Não há instalador e nada é gravado no Windows.
+A janela guarda só as opções de aparência e do relatório, nesta mesma pasta.
+Para remover, apague a pasta.
+
+  fce.exe                O programa. Dê dois cliques. Não usa navegador nem internet.
+  manual.pdf             O manual: cada módulo, o que calcula e o que fica de fora.
+  medir-desempenho.bat   Mede a velocidade neste computador e abre o resultado no Bloco de Notas.
+  fce-cli.exe            Linha de comando (abra pelo terminal; "fce-cli listar" mostra as funções).
+  licencas               Licenças das bibliotecas de terceiros.
+
+SE O WINDOWS AVISAR "O WINDOWS PROTEGEU O COMPUTADOR"
+Os programas não têm assinatura digital, por isso o aviso aparece na primeira vez. Se você
+baixou o pacote do endereço oficial do projeto, clique em "Mais informações" e em "Executar
+assim mesmo". Num computador da empresa, siga a regra do setor de informática.
+
+MEDIÇÃO
+O arquivo medicao.txt traz o sistema, o número de núcleos, a memória e os tempos de cada
+módulo. Não traz nome de usuário, nome do computador nem dados de projeto, e nada é enviado.
+
+LICENÇA
+Copyright (C) 2026 Yago Roberto Reis Costa. Licença MIT (arquivo LICENSE.txt): pode usar, copiar, adaptar e distribuir, mantendo este aviso.
+Programa sem garantia de qualquer tipo. Código-fonte: https://github.com/yago-roberto/fce-estrutural
+
+AVISO
+O FCE é uma ferramenta de conferência. O resultado deve ser verificado pelo engenheiro
+responsável e não substitui o projeto. A aba "Base normativa" de cada módulo mostra o que foi
+conferido com o texto da norma e o que ainda está "a confirmar".

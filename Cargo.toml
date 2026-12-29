@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["fce-core", "fce-app", "ferramentas"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Yago Roberto Reis Costa"]
+publish = false
+
+# `!(x > 0.0)` recusa também o NaN (campo vazio), o que `x <= 0.0` não faz: as comparações dos motores ficam como estão.
+# As outras são de estilo e atrapalham mais do que ajudam em conta com índice de nó e de vão.
+[workspace.lints.clippy]
+neg_cmp_op_on_partial_ord = "allow"
+manual_range_contains = "allow"
+manual_clamp = "allow"
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+result_large_err = "allow"
+if_same_then_else = "allow"
+precedence = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
